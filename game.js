@@ -105,8 +105,8 @@
 
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    viewW = window.innerWidth;
-    viewH = window.innerHeight;
+    viewW = canvas.clientWidth || window.innerWidth || 1280;
+    viewH = canvas.clientHeight || window.innerHeight || 720;
     canvas.width = Math.floor(viewW * dpr);
     canvas.height = Math.floor(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -809,8 +809,10 @@
   }
 
   if (THUMB_MODE) {
+    resize();
     setupThumbScene();
     render(performance.now());
+    window.addEventListener("load", function () { resize(); render(performance.now()); });
   } else {
     resetRun();
     requestAnimationFrame(loop);
