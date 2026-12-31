@@ -811,8 +811,7 @@
   if (THUMB_MODE) {
     resize();
     setupThumbScene();
-    render(performance.now());
-    window.addEventListener("load", function () { resize(); render(performance.now()); });
+    requestAnimationFrame(loop);
   } else {
     resetRun();
     requestAnimationFrame(loop);
