@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Orbital Swing</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./sandbox-shim.js"></script>
+  <script defer src="./ads.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <div class="stat-pill"><span class="label">SCORE</span><span id="scoreVal">0</span></div>
+        <div class="stat-pill"><span class="label">BEST</span><span id="bestVal">0</span></div>
+        <div id="comboPill" class="stat-pill combo hidden"><span id="comboVal">x1</span></div>
+      </div>
+      <div class="hud-right">
+        <div id="zoneBadge" class="zone-pill">NEBULA</div>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle Sound">SFX ON</button>
+      </div>
+    </div>
+
+    <div id="startOverlay" class="overlay">
+      <div class="card">
+        <div class="eyebrow">COSMIC GRAPPLE ARCADE</div>
+        <h1>ORBITAL SWING</h1>
+        <p class="subtitle">Hold to latch onto star anchors. Release at the arc peak to slingshot through deep space and chain combos.</p>
+        <div class="controls-hint">
+          <span>Hold Click / Touch / Space to Swing</span>
+        </div>
+        <button id="playBtn" class="primary-btn" type="button">LAUNCH</button>
+      </div>
+    </div>
+
+    <div id="overOverlay" class="overlay hidden">
+      <div class="card">
+        <div class="eyebrow">SIGNAL LOST</div>
+        <h2>RUN COMPLETE</h2>
+        <div class="result-grid">
+          <div class="result-box"><span class="label">SCORE</span><strong id="finalScore">0</strong></div>
+          <div class="result-box"><span class="label">BEST</span><strong id="finalBest">0</strong></div>
+          <div class="result-box"><span class="label">DISTANCE</span><strong id="finalDist">0m</strong></div>
+        </div>
+        <div class="btn-row">
+          <button id="reviveBtn" class="secondary-btn" type="button">REVIVE (AD)</button>
+          <button id="retryBtn" class="primary-btn" type="button">FLY AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
